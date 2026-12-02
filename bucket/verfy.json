@@ -1,12 +1,12 @@
 {
-    "version": "0.41.0",
+    "version": "0.42.0",
     "description": "Lockfile and guard for the MCP tools and commands your AI coding agents use",
     "homepage": "https://verfy.dev",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/verfy-dev/verfy-releases/releases/download/v0.41.0/verfy-windows-x64.zip",
-            "hash": "1764bf1b2a95ec93ddcf55b69e1fada080a2d3f8de4b43cd94b97ac667dfa93b",
+            "url": "https://github.com/verfy-dev/verfy-releases/releases/download/v0.42.0/verfy-windows-x64.zip",
+            "hash": "cc2e02bdebfea1b73165c11c940815226b2db5583f51343b187df40b9885725e",
             "extract_dir": "verfy"
         }
     },
