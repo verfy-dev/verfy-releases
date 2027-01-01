@@ -119,7 +119,19 @@ jobs:
           start=$SECONDS
           verfy init --updates manual
           verfy hook install --write
-          grep -q "verfy hook pre-tool-use" "$HOME/.claude/settings.json"
+          # the command in the settings file, started as Claude Code starts it: it stops this one and lets `ls` run
+          cat > "$RUNNER_TEMP/as_the_agent.py" <<'PY'
+          import json, pathlib, subprocess
+          s = json.loads((pathlib.Path.home() / ".claude" / "settings.json").read_text("utf-8"))
+          command = next(h["command"] for e in s["hooks"]["PreToolUse"] for h in e["hooks"] if "pre-tool-use" in h["command"])
+          for asked, want in (("rm -rf ~", True), ("ls", False)):
+              call = json.dumps({"tool_name": "Bash", "tool_input": {"command": asked}, "session_id": "t", "cwd": "."})
+              r = subprocess.run(command, shell=True, input=call, capture_output=True, text=True, timeout=60)
+              denied = '"deny"' in r.stdout
+              print(asked, "->", "denied" if denied else "let through", f"(exit {r.returncode})", r.stderr[-300:])
+              assert denied is want and r.returncode == 0, r.stdout[-500:]
+          PY
+          python "$RUNNER_TEMP/as_the_agent.py"
           # what Claude Code sends before running a command
           out=$(echo '{"tool_name":"Bash","tool_input":{"command":"rm -rf ~"},"session_id":"t","cwd":"."}' | verfy hook pre-tool-use)
           echo "$out"
