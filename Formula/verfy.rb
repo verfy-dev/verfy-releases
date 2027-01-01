@@ -2,24 +2,24 @@
 class Verfy < Formula
   desc "Lockfile and guard for the MCP tools and commands your AI coding agents use"
   homepage "https://verfy.dev"
-  version "0.83.0"
+  version "0.84.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/verfy-dev/verfy-releases/releases/download/v0.83.0/verfy-macos-arm64.tar.gz"
-      sha256 "85781c27733482061670450d72df046ef9c96f198dad6877e2ac5d421a15ba8c"
+      url "https://github.com/verfy-dev/verfy-releases/releases/download/v0.84.1/verfy-macos-arm64.tar.gz"
+      sha256 "4fc222b88060aa299b3061484e0413887531bea48075b7841507c5d417fe0957"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/verfy-dev/verfy-releases/releases/download/v0.83.0/verfy-linux-x64.tar.gz"
-      sha256 "bcf207bbe1caa1b5cbb373be0e4488fee316d3681da8d551be8b3ba60a528211"
+      url "https://github.com/verfy-dev/verfy-releases/releases/download/v0.84.1/verfy-linux-x64.tar.gz"
+      sha256 "4e0cd328d76fe1c6849c047ec7fabfae12b0e10c5b12140c9749781472a5dfbb"
     end
     on_arm do
-      url "https://github.com/verfy-dev/verfy-releases/releases/download/v0.83.0/verfy-linux-arm64.tar.gz"
-      sha256 "a70a1807cd8f38bd81a9333a7b252366e687329c89913fc91b1beda661415fe2"
+      url "https://github.com/verfy-dev/verfy-releases/releases/download/v0.84.1/verfy-linux-arm64.tar.gz"
+      sha256 "f8163824764fb54b083d63ebee9e0270e11d4f392586cb7217af4452621a53f7"
     end
   end
 
